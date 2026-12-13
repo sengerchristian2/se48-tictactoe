@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic Tac Toe</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="back" href="/play">← All games</a>
+    <h1><img src="logo.svg" alt="">Tic Tac Toe</h1>
+  </header>
+
+  <main>
+    <div class="modes" role="radiogroup" aria-label="Opponent">
+      <button type="button" data-mode="cat-easy" aria-pressed="true">Cat · easy</button>
+      <button type="button" data-mode="cat-hard" aria-pressed="false">Cat · hard</button>
+      <button type="button" data-mode="two" aria-pressed="false">2 players</button>
+    </div>
+
+    <p id="status" class="status" aria-live="polite"></p>
+
+    <div id="board" class="board" role="grid" aria-label="Board">
+      <button type="button" class="cell" data-i="0" aria-label="Field 1"></button>
+      <button type="button" class="cell" data-i="1" aria-label="Field 2"></button>
+      <button type="button" class="cell" data-i="2" aria-label="Field 3"></button>
+      <button type="button" class="cell" data-i="3" aria-label="Field 4"></button>
+      <button type="button" class="cell" data-i="4" aria-label="Field 5"></button>
+      <button type="button" class="cell" data-i="5" aria-label="Field 6"></button>
+      <button type="button" class="cell" data-i="6" aria-label="Field 7"></button>
+      <button type="button" class="cell" data-i="7" aria-label="Field 8"></button>
+      <button type="button" class="cell" data-i="8" aria-label="Field 9"></button>
+    </div>
+
+    <table class="score" aria-label="Score">
+      <tr><th id="name-x">You (X)</th><th>Draw</th><th id="name-o">Cat (O)</th></tr>
+      <tr><td id="score-x">0</td><td id="score-draw">0</td><td id="score-o">0</td></tr>
+    </table>
+
+    <button type="button" id="again" class="primary">New round</button>
+  </main>
+</body>
+</html>

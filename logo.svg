@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="cat head from behind">
+  <!-- stylized cat head seen from behind: ears, round back of the head, whiskers sticking out sideways -->
+  <path fill="#E06C00" d="M10 37c0-5 1.2-9.6 3.4-13.4L14.6 4.5 28 15.6c1.3-.4 2.6-.6 4-.6s2.7.2 4 .6L49.4 4.5l1.2 19.1C52.8 27.4 54 32 54 37c0 12.7-9.8 21.5-22 21.5S10 49.7 10 37z"/>
+  <g fill="none" stroke="#E06C00" stroke-width="1.8" stroke-linecap="round">
+    <path d="M11 40.5L1.5 37"/>
+    <path d="M11 44.5H1"/>
+    <path d="M12 48.5L2 52.5"/>
+    <path d="M53 40.5L62.5 37"/>
+    <path d="M53 44.5H63"/>
+    <path d="M52 48.5L62 52.5"/>
+  </g>
+</svg>
