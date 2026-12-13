@@ -5,8 +5,10 @@ Two players on one device, or against the cat (easy or hard; on hard it never lo
 
 ## Install on the Pi
 
-In the Pi's configuration page: **Plugins** → tick **Tic Tac Toe** → **Save**.
+In the Pi's configuration page: **Plugins** → **Add a plugin** → paste
+`https://github.com/sengerchristian2/se48-tictactoe.git` → **Add**.
 Then everyone on the Wi‑Fi can play at `https://<name>.local/tictactoe/` (or via `/play`).
+To remove it: untick it and click **Save**.
 
 ## Files
 
