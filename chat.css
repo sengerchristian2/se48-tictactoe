@@ -1,0 +1,89 @@
+/* Chat panel (chat.js). Theme it with the variables below on .chat or :root. */
+.chat {
+  --_accent: var(--chat-accent, #e06c00);
+  --_bg: var(--chat-bg, #fff);
+  --_fg: var(--chat-fg, #1d1d1f);
+  --_muted: var(--chat-muted, #6e6e73);
+  --_line: var(--chat-line, #e8e8ed);
+  --_hl: var(--chat-hl, #f3f3f6);
+  display: flex; flex-direction: column; min-height: 0;
+  background: var(--_bg); color: var(--_fg);
+  border: 1px solid var(--_line); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px rgba(0, 0, 0, .06);
+  font-size: 15px; line-height: 1.35;
+}
+.chat *, .chat *::before, .chat *::after { box-sizing: border-box; }
+.chat button, .chat input { font: inherit; }
+
+.chat-head {
+  display: flex; align-items: center; gap: .5rem; width: 100%; flex: none;
+  padding: .85rem 1.1rem; margin: 0; border: 0; border-bottom: 1px solid var(--_line);
+  background: var(--_bg); color: var(--_fg); cursor: pointer; text-align: left;
+}
+.chat-title { flex: 1; font-weight: 650; letter-spacing: .01em; }
+.chat-badge {
+  min-width: 1.35rem; height: 1.35rem; padding: 0 .4rem; border-radius: 999px;
+  background: var(--_accent); color: #fff; font-size: .75rem; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.chat-badge[hidden] { display: none; }
+.chat-chevron {
+  width: .5rem; height: .5rem; margin: 0 .2rem;
+  border-right: 2px solid var(--_muted); border-bottom: 2px solid var(--_muted);
+  transform: translateY(2px) rotate(-135deg); transition: transform .2s;
+}
+.chat--closed .chat-chevron { transform: translateY(-2px) rotate(45deg); }
+.chat--closed .chat-head { border-bottom-color: transparent; }
+.chat--closed .chat-body { display: none; }
+
+.chat-body { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+
+.chat-list {
+  list-style: none; margin: 0; padding: .8rem .8rem .3rem;
+  flex: 1 1 auto; min-height: var(--chat-min-height, 8rem); max-height: var(--chat-max-height, 22rem);
+  overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: .2rem;
+}
+.chat-empty, .chat-event { align-self: center; margin: .3rem 0; color: var(--_muted); font-size: .8rem; }
+.chat-empty { margin: auto 0; }
+.chat-event { padding: .15rem .7rem; border-radius: 999px; background: var(--_hl); }
+.chat-msg { display: flex; flex-direction: column; align-items: flex-start; max-width: 85%; animation: chat-in .18s ease-out; }
+.chat-msg--me { align-self: flex-end; align-items: flex-end; }
+.chat-name { margin: .45rem .75rem .1rem; color: var(--_muted); font-size: .74rem; font-weight: 600; }
+.chat-bubble {
+  padding: .5rem .8rem; border-radius: 18px 18px 18px 6px;
+  background: var(--_hl); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.chat-msg--me .chat-bubble { border-radius: 18px 18px 6px 18px; background: var(--_accent); color: #fff; }
+.chat-bubble--emoji, .chat-msg--me .chat-bubble--emoji { background: none; padding: 0 .15rem; font-size: 2.1rem; line-height: 1.15; }
+
+.chat-quick { display: flex; gap: .4rem; padding: .55rem .8rem 0; overflow-x: auto; scrollbar-width: none; flex: none; }
+.chat-quick::-webkit-scrollbar { display: none; }
+.chat-chip {
+  flex: none; padding: .32rem .75rem; border: 1px solid var(--_line); border-radius: 999px;
+  background: var(--_bg); color: var(--_fg); cursor: pointer; font-size: .88rem; white-space: nowrap;
+  transition: border-color .15s, background .15s;
+}
+.chat-chip:hover { border-color: var(--_accent); background: var(--_hl); }
+
+.chat-form { display: flex; gap: .5rem; padding: .65rem .8rem .8rem; flex: none; }
+.chat-input {
+  flex: 1; min-width: 0; margin: 0; padding: .6rem .95rem;
+  border: 1px solid var(--_line); border-radius: 999px; background: var(--_hl); color: var(--_fg);
+  transition: border-color .15s, background .15s;
+}
+.chat-input:focus { outline: none; border-color: var(--_accent); background: var(--_bg); }
+.chat-send {
+  flex: none; width: 2.6rem; height: 2.6rem; padding: 0; border: 0; border-radius: 50%;
+  background: var(--_accent); color: #fff; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.chat-send svg { width: 1.15rem; height: 1.15rem; fill: currentColor; }
+
+.chat button:focus-visible, .chat-input:focus-visible { outline: 3px solid var(--_accent); outline-offset: 2px; }
+
+@keyframes chat-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .chat-msg { animation: none; }
+  .chat-chevron, .chat-chip, .chat-input { transition: none; }
+}

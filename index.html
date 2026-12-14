@@ -2,45 +2,111 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Tic Tac Toe</title>
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="chat.css">
+  <script src="rooms.js" defer></script>
+  <script src="chat.js" defer></script>
   <script src="game.js" defer></script>
 </head>
 <body>
-  <header>
-    <a class="back" href="/play">← All games</a>
-    <h1><img src="logo.svg" alt="">Tic Tac Toe</h1>
+  <header class="top">
+    <a class="back" href="/play"><span aria-hidden="true">‹</span> Games</a>
+    <span class="brand"><img src="logo.svg" alt="">Tic Tac Toe</span>
+    <span id="conn" class="conn" role="status" hidden>Reconnecting …</span>
   </header>
 
   <main>
-    <div class="modes" role="radiogroup" aria-label="Opponent">
-      <button type="button" data-mode="cat-easy" aria-pressed="true">Cat · easy</button>
-      <button type="button" data-mode="cat-hard" aria-pressed="false">Cat · hard</button>
-      <button type="button" data-mode="two" aria-pressed="false">2 players</button>
-    </div>
+    <!-- Start: play on two devices, or here -->
+    <section id="lobby" class="lobby">
+      <div class="card hero">
+        <h1>Play with a friend</h1>
+        <p class="lead">Each on your own device: phone, computer or TV.</p>
 
-    <p id="status" class="status" aria-live="polite"></p>
+        <label class="field">
+          <span>Your name</span>
+          <input id="name" type="text" maxlength="20" autocomplete="nickname" placeholder="e.g. Anna">
+        </label>
+        <button id="create" type="button" class="btn primary wide">Start a new game</button>
 
-    <div id="board" class="board" role="grid" aria-label="Board">
-      <button type="button" class="cell" data-i="0" aria-label="Field 1"></button>
-      <button type="button" class="cell" data-i="1" aria-label="Field 2"></button>
-      <button type="button" class="cell" data-i="2" aria-label="Field 3"></button>
-      <button type="button" class="cell" data-i="3" aria-label="Field 4"></button>
-      <button type="button" class="cell" data-i="4" aria-label="Field 5"></button>
-      <button type="button" class="cell" data-i="5" aria-label="Field 6"></button>
-      <button type="button" class="cell" data-i="6" aria-label="Field 7"></button>
-      <button type="button" class="cell" data-i="7" aria-label="Field 8"></button>
-      <button type="button" class="cell" data-i="8" aria-label="Field 9"></button>
-    </div>
+        <div class="divider"><span>or join a friend’s game</span></div>
 
-    <table class="score" aria-label="Score">
-      <tr><th id="name-x">You (X)</th><th>Draw</th><th id="name-o">Cat (O)</th></tr>
-      <tr><td id="score-x">0</td><td id="score-draw">0</td><td id="score-o">0</td></tr>
-    </table>
+        <form id="join" class="join">
+          <input id="code" class="code-input" type="text" maxlength="4" placeholder="CODE"
+                 autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Game code">
+          <button type="submit" class="btn">Join</button>
+        </form>
+        <p id="lobby-error" class="error" role="alert"></p>
+      </div>
 
-    <button type="button" id="again" class="primary">New round</button>
+      <div class="card here">
+        <h2>Or play on this device</h2>
+        <div class="tiles">
+          <button type="button" class="tile" data-local="cat-easy">
+            <span class="tile-icon" aria-hidden="true">🐱</span><span>Cat <small>easy</small></span>
+          </button>
+          <button type="button" class="tile" data-local="cat-hard">
+            <span class="tile-icon" aria-hidden="true">😼</span><span>Cat <small>hard</small></span>
+          </button>
+          <button type="button" class="tile" data-local="two">
+            <span class="tile-icon" aria-hidden="true">👥</span><span>Two <small>players here</small></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- The game -->
+    <section id="play" class="play" hidden>
+      <div class="table">
+        <div class="players">
+          <div class="player" id="player-x">
+            <span class="badge x" aria-hidden="true">X</span>
+            <span class="who"><span class="pname"></span><span class="pstate"></span></span>
+            <span class="pscore">0</span>
+          </div>
+          <div class="draws" title="Draws"><span>Draws</span><b id="draws">0</b></div>
+          <div class="player" id="player-o">
+            <span class="badge o" aria-hidden="true">O</span>
+            <span class="who"><span class="pname"></span><span class="pstate"></span></span>
+            <span class="pscore">0</span>
+          </div>
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+
+        <div class="stage">
+          <div id="board" class="board" role="grid" aria-label="Board">
+            <button type="button" class="cell" data-i="0"></button>
+            <button type="button" class="cell" data-i="1"></button>
+            <button type="button" class="cell" data-i="2"></button>
+            <button type="button" class="cell" data-i="3"></button>
+            <button type="button" class="cell" data-i="4"></button>
+            <button type="button" class="cell" data-i="5"></button>
+            <button type="button" class="cell" data-i="6"></button>
+            <button type="button" class="cell" data-i="7"></button>
+            <button type="button" class="cell" data-i="8"></button>
+          </div>
+
+          <div id="invite" class="invite" hidden>
+            <p class="invite-title">Invite a friend</p>
+            <p class="invite-text">On the other device, open</p>
+            <p id="invite-url" class="invite-url"></p>
+            <p class="invite-text">and enter the code</p>
+            <p id="invite-code" class="invite-code"></p>
+            <button id="copy" type="button" class="btn small">Copy link</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="again" type="button" class="btn primary">New round</button>
+          <button id="leave" type="button" class="btn ghost">Leave</button>
+        </div>
+      </div>
+
+      <aside id="chat" class="chat-slot" hidden></aside>
+    </section>
   </main>
 </body>
 </html>

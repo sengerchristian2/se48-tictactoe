@@ -1,7 +1,8 @@
 {
   "id": "tictactoe",
   "name": "Tic Tac Toe",
-  "description": "The classic 3×3 game: two players on one phone, or against the cat.",
-  "version": "1.0.0",
-  "entry": "index.html"
+  "description": "The classic 3×3 game for two devices – phone, computer or TV – with chat. Or play against the cat.",
+  "version": "2.0.0",
+  "entry": "index.html",
+  "server": "server/main.py"
 }

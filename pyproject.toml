@@ -1,0 +1,41 @@
+[project]
+name = "se48-tictactoe"
+version = "2.0.0"
+description = "Tic Tac Toe plugin for the SE48 server: two devices, one game, with chat"
+readme = "README.md"
+# The Pi runs Raspberry Pi OS Bookworm (Python 3.11).
+requires-python = ">=3.11"
+# What the server needs on the Pi. SE48 installs these into the plugin's venv (wheels only).
+# Empty: the server uses Python's standard library.
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false  # the plugin is deployed by SE48 from git, not as a pip package
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["server"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+src = ["server"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "S", "SIM", "RUF"]
+ignore = [
+    "S104",  # binding: the host comes from SE48 (localhost)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S310", "S311"]  # asserts, urlopen of the local test server
+
+[tool.ruff.lint.isort]
+known-first-party = ["rooms", "tictactoe", "main"]
