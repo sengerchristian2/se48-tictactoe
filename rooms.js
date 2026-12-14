@@ -15,14 +15,15 @@
  *   room.leave()
  *   room.inviteUrl()                   this page with #CODE
  *
- * Plain ES5 + XMLHttpRequest, so it also runs on older Smart TV browsers. Polls about once a
- * second; requests are JSON sent as text/plain (no CORS preflight from the sandboxed page).
+ * Plain ES5 + XMLHttpRequest, so it also runs on older Smart TV browsers. Polls every 0.5 s
+ * (4 s while the tab is hidden); requests are JSON sent as text/plain (no CORS preflight from
+ * the sandboxed page).
  */
 (function (global) {
   "use strict";
 
   var API = "api/rooms"; // relative: /<plugin>/api/rooms on the Pi
-  var POLL = 1000;
+  var POLL = 500; // ms between polls while the page is visible
   var POLL_HIDDEN = 4000;
   var RETRY_MAX = 8000;
 

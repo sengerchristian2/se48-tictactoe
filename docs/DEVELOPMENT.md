@@ -27,7 +27,7 @@ here are:
                                      └───────────────────────────────┘
 ```
 
-- **Two devices:** both pages poll the plugin's server about once a second. The server is
+- **Two devices:** both pages poll the plugin's server every 0.5 s. The server is
   the source of truth: it checks every move (`server/tictactoe.py`) and keeps the chat.
 - **One device** (the cat, two players here): runs entirely in `game.js`, no server calls.
 
@@ -116,7 +116,7 @@ On the Pi: `systemctl status se48-plugin@tictactoe`, `journalctl -u se48-plugin@
 
 **Answer fast.** The SE48 web server has one worker with 4 threads, and every forwarded
 request holds one. So: no long-polling, no websockets, no slow work in a request. That's why
-the clients poll about once a second (every 4 s while the tab is hidden).
+the clients poll every 0.5 s (every 4 s while the tab is hidden). See [NEXT-STEPS.md](NEXT-STEPS.md) for live connections.
 
 ## The sandbox (browser)
 
